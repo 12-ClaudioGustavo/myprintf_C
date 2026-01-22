@@ -1,0 +1,52 @@
+# ft_printf
+
+Implementação própria da função `printf` em C, desenvolvida do zero com foco em **aprendizado profundo da linguagem**, compreensão de baixo nível e boas práticas de programação.
+
+Este projeto recria o funcionamento essencial do `printf` da biblioteca padrão, **sem utilizá-lo internamente**, permitindo entender como a função realmente funciona.
+
+---
+
+## 🎯 Objetivo do Projeto
+
+O objetivo do `ft_printf` é estudar e dominar conceitos fundamentais da linguagem C, tais como:
+
+- Funções variádicas (`stdarg.h`)
+- Parsing manual de strings
+- Conversão manual de tipos de dados
+- Escrita de baixo nível com `write`
+- Ponteiros e endereços de memória
+- Recursão
+- Organização modular de código
+
+O foco do projeto é **aprendizado**, e não substituir completamente o `printf` original.
+
+---
+
+## 📁 Estrutura do Projeto
+
+```text
+ft_printf/
+├── ft_printf.c      # Função principal e parser
+├── ft_putchar.c     # Escrita de um caractere
+├── ft_putstr.c      # Escrita de strings
+├── ft_putnbr.c      # Inteiros com sinal (%d, %i)
+├── ft_putnbr_u.c    # Inteiros sem sinal (%u)
+├── ft_puthex.c      # Hexadecimal (%x, %X)
+├── ft_putptr.c      # Ponteiros (%p)
+├── ft_printf.h      # Header do projeto
+├── main.c           # Arquivo de testes
+└── README.md
+
+| Especificador | Descrição                      |
+| ------------- | ------------------------------ |
+| `%c`          | Caractere                      |
+| `%s`          | String                         |
+| `%d` / `%i`   | Inteiro com sinal              |
+| `%u`          | Inteiro sem sinal              |
+| `%x`          | Hexadecimal minúsculo          |
+| `%X`          | Hexadecimal maiúsculo          |
+| `%p`          | Endereço de memória (ponteiro) |
+| `%%`          | Imprime o caractere `%`        |
+
+---
+## Projeto Desenvolvido por Cláudio Gustavo como parte dos desafios de Manuel Cyrus.
