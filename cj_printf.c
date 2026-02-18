@@ -1,29 +1,29 @@
-#include "ft_printf.h"
+#include "cj_print.h"
 
 static int handle_format(char c, va_list args){
     int count = 0;
 
     if (c == 'c') 
-        count += ft_putchar(va_arg(args, int));
+        count += cj_char(va_arg(args, int));
     else if (c == 's') 
-        count += ft_putstr(va_arg(args, char *));
+        count += cj_str(va_arg(args, char *));
     else if (c == 'd' || c == 'i') 
-        count += ft_putnbr(va_arg(args, int));
+        count += cj_nbr(va_arg(args, int));
     else if (c == 'u')
-        count += ft_putnbr_u(va_arg(args, unsigned int));
+        count += cj_nbru(va_arg(args, unsigned int));
     else if (c == 'x') 
-        count += ft_puthex(va_arg(args, unsigned int), 0);
+        count += cj_hex(va_arg(args, unsigned int), 0);
     else if (c == 'X') 
-        count += ft_puthex(va_arg(args, unsigned int), 1);
+        count += cj_hex(va_arg(args, unsigned int), 1);
     else if (c == 'p') 
-        count += ft_putptr(va_arg(args, void *));
+        count += cj_ptr(va_arg(args, void *));
     else if (c == '%')
-    count += ft_putchar('%');
+    count += cj_char('%');
 
     return count;
 }
 
-int ft_printf(const char *format, ...){
+int cj_print(const char *format, ...){
 
     va_list args;
     int i = 0;
@@ -37,7 +37,7 @@ int ft_printf(const char *format, ...){
             i+= 2;
         }
         else{
-            count += ft_putchar(format[i]);
+            count += cj_char(format[i]);
             i++;
         }
     }

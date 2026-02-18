@@ -1,14 +1,14 @@
-#include "ft_printf.h"
+#include "cj_print.h"
 
-int ft_putstr(char *str)
+int cj_str(char *str)
 {
     int count = 0;
 
     if(!str)
-        return ft_putstr("(null)");
+        return cj_str("(null)");
     while(str[count])
     {
-        ft_putchar(str[count]);
+        cj_char(str[count]);
         count++;
     }
     

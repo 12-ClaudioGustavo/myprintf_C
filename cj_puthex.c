@@ -1,6 +1,6 @@
-#include "ft_printf.h"
+#include "cj_print.h"
 
-int ft_puthex(unsigned int n, int uppercase){
+int cj_hex(unsigned int n, int uppercase){
 
     int count = 0;
     char *base;
@@ -11,9 +11,9 @@ int ft_puthex(unsigned int n, int uppercase){
         base = "0123456789abcdef";
 
     if(n >= 16)
-        count += ft_puthex(n / 16, uppercase);
+        count += cj_hex(n / 16, uppercase);
 
-    count += ft_putchar(base[n % 16]);
+    count += cj_char(base[n % 16]);
 
     return count;
 
